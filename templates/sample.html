@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .filter-bar, .sort-bar {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  background: #eef4f7;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+input, select {
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+#sortList {
+  display: flex;
+  gap: 6px;
+}
+
+.sort-chip {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 16px;
+  padding: 4px 8px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.sort-chip button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.ranges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+.sort-bar {
+  padding: 10px;
+  background: #eef4f7;
+  border-radius: 8px;
+}
+
+.sort-spread {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sort-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 16px;
+  border: 1px solid #cfd8dc;
+  background: #f5f7f9;
+  cursor: pointer;
+  opacity: 0.5;
+}
+
+.sort-chip.active {
+  background: #0d6efd;
+  color: #fff;
+  opacity: 1;
+}
+
+.sort-chip button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+  font-weight: bold;
+}
+
+
+    </style>
+</head>
+<body>
+    <!-- SEARCH & BASIC FILTERS -->
+<div class="filter-bar">
+  <input id="search" placeholder="Search product name">
+
+  <select id="category">
+    <option value="">All Categories</option>
+    <option value="Basic">Basic</option>
+    <option value="Premium">Premium</option>
+  </select>
+
+  <select id="unit">
+    <option value="">All Units</option>
+    <option value="pkt">pkt</option>
+    <option value="kg">kg</option>
+  </select>
+</div>
+
+<!-- SORT BREADCRUMBS -->
+<div class="sort-bar">
+  <span>Sort by:</span>
+  <div id="sortList" class="sort-spread">
+    <div class="sort-chip active" data-field="name" data-order="asc">Name <button>▲</button></div>
+    <div class="sort-chip active" data-field="category" data-order="asc">Category <button>▲</button></div>
+    <div class="sort-chip active" data-field="unit" data-order="asc">Unit <button>▲</button></div>
+    <div class="sort-chip active" data-field="stock" data-order="asc">Stock <button>▲</button></div>
+    <div class="sort-chip active" data-field="sold" data-order="asc">Sold <button>▲</button></div>
+    <div class="sort-chip active" data-field="bp" data-order="asc">BP <button>▲</button></div>
+    <div class="sort-chip active" data-field="sp" data-order="asc">SP <button>▲</button></div>
+    <div class="sort-chip active" data-field="profit" data-order="asc">Profit <button>▲</button></div>
+  </div>
+</div>
+
+
+<!-- RANGE FILTERS -->
+<div class="ranges">
+  <div>Stock <input id="stockMin" placeholder="Min"> <input id="stockMax" placeholder="Max"></div>
+  <div>Sold <input id="soldMin"> <input id="soldMax"></div>
+  <div>BP <input id="bpMin"> <input id="bpMax"></div>
+  <div>SP <input id="spMin"> <input id="spMax"></div>
+  <div>Profit <input id="profitMin"> <input id="profitMax"></div>
+</div>
+
+<div class="actions">
+  <button onclick="applyAll()">Apply</button>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+<script>
+const sortList = document.getElementById("sortList");
+const addSort = document.getElementById("addSort");
+
+addSort.onchange = () => {
+  if (!addSort.value) return;
+  if (document.querySelector(`[data-field="${addSort.value}"]`)) return;
+
+  const chip = document.createElement("div");
+  chip.className = "sort-chip";
+  chip.dataset.field = addSort.value;
+  chip.dataset.order = "asc";
+
+  chip.innerHTML = `
+    ${addSort.options[addSort.selectedIndex].text}
+    <button class="arrow">▲</button>
+    <button onclick="this.parentElement.remove()">✕</button>
+  `;
+
+  chip.querySelector(".arrow").onclick = e => {
+    chip.dataset.order = chip.dataset.order === "asc" ? "desc" : "asc";
+    e.target.textContent = chip.dataset.order === "asc" ? "▲" : "▼";
+  };
+
+  sortList.appendChild(chip);
+  addSort.value = "";
+};
+
+function applyAll() {
+  const rows = document.querySelectorAll("#productTable tbody tr");
+
+  rows.forEach(row => {
+    let show = true;
+
+    const name = row.cells[1].innerText.toLowerCase();
+    const category = row.cells[2].innerText;
+    const unit = row.cells[3].innerText;
+
+    const stock = +row.cells[4].innerText;
+    const sold = +row.cells[5].innerText;
+    const bp = +row.cells[6].innerText.replace("₹","");
+    const sp = +row.cells[7].innerText.replace("₹","");
+    const profit = +row.cells[8].innerText.replace("₹","");
+
+    if (!name.includes(search.value.toLowerCase())) show = false;
+    if (categoryFilter.value && category !== categoryFilter.value) show = false;
+    if (unitFilter.value && unit !== unitFilter.value) show = false;
+
+    if (stockMin.value && stock < stockMin.value) show = false;
+    if (stockMax.value && stock > stockMax.value) show = false;
+    if (profitMin.value && profit < profitMin.value) show = false;
+
+    row.style.display = show ? "" : "none";
+  });
+
+  applySort();
+}
+
+function applySort() {
+  const table = document.getElementById("productTable");
+  const rows = Array.from(table.tBodies[0].rows);
+
+  rows.sort((a, b) => {
+    for (let chip of sortList.children) {
+      const field = chip.dataset.field;
+      const order = chip.dataset.order === "asc" ? 1 : -1;
+      const indexMap = { name:1, stock:4, sold:5, bp:6, sp:7, profit:8 };
+      let A = a.cells[indexMap[field]].innerText.replace("₹","");
+      let B = b.cells[indexMap[field]].innerText.replace("₹","");
+
+      let cmp = A.localeCompare(B, undefined, { numeric:true });
+      if (cmp !== 0) return cmp * order;
+    }
+    return 0;
+  });
+
+  rows.forEach(r => table.tBodies[0].appendChild(r));
+}
+
+function resetAll() {
+  location.reload();
+}
+</script>
+
+<script>
+const chips = document.querySelectorAll(".sort-chip");
+
+chips.forEach(chip => {
+  // toggle active
+  chip.onclick = e => {
+    if (e.target.tagName !== "BUTTON") {
+      chip.classList.toggle("active");
+    }
+  };
+
+  // toggle asc/desc
+  chip.querySelector("button").onclick = e => {
+    e.stopPropagation();
+    chip.dataset.order = chip.dataset.order === "asc" ? "desc" : "asc";
+    e.target.textContent = chip.dataset.order === "asc" ? "▲" : "▼";
+    applySort();
+  };
+});
+
+function applySort() {
+  const table = document.getElementById("productTable");
+  const rows = Array.from(table.tBodies[0].rows);
+
+  const indexMap = {
+    name:1, category:2, unit:3,
+    stock:4, sold:5, bp:6, sp:7, profit:8
+  };
+
+  const activeChips = [...chips].filter(c => c.classList.contains("active"));
+
+  rows.sort((a, b) => {
+    for (let chip of activeChips) {
+      const idx = indexMap[chip.dataset.field];
+      let A = a.cells[idx].innerText.replace("₹","");
+      let B = b.cells[idx].innerText.replace("₹","");
+
+      let cmp = A.localeCompare(B, undefined, { numeric:true });
+      if (cmp !== 0) {
+        return chip.dataset.order === "asc" ? cmp : -cmp;
+      }
+    }
+    return 0;
+  });
+
+  rows.forEach(r => table.tBodies[0].appendChild(r));
+}
+</script>
+
+
+
+</body>
+</html>

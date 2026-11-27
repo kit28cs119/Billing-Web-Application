@@ -1,0 +1,174 @@
+<html>
+
+<head>
+    <title>Login</title>
+    <style>
+        #bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            height: 100vh;
+            width: 100vw;
+            pointer-events: none;
+            filter: blur(4px);
+        }
+
+        .circle {
+            position: absolute;
+            clip-path: circle();
+            background: radial-gradient(#025a7c, #44abc0, #dbf2fc);
+            opacity: 0.3;
+        }
+
+        .small {
+            height: 100px;
+            width: 100px;
+        }
+
+        .medium {
+            height: 150px;
+            width: 150px;
+        }
+
+        .large {
+            height: 200px;
+            width: 200px;
+        }
+
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: verdana;
+            background: linear-gradient(to right, #eeeefd, #e9f4f7, #e9f1fc);
+        }
+
+        #login-container {
+            height: auto;
+            width: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            border: 2px solid black;
+            padding: 40px 60px;
+            border-radius: 20px;
+            background: rgba(221, 250, 252, 0.089);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 1rem 0 rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(1px);
+        }
+
+        #login-form {
+            display: flex;
+            gap: 20px;
+        }
+
+        #labels,
+        #inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        #labels {
+            margin-top: 10px;
+            gap: 40px;
+        }
+
+        input {
+            border: none;
+            border: 1px solid gray;
+            border-radius: 5px;
+            background-color: transparent;
+            outline: none;
+            padding: 10px 0px;
+            padding-left: 20px;
+            padding-right: 30px;
+            text-align: left;
+        }
+
+        #user-pwd {
+            position: relative;
+        }
+
+        #toggle-icon {
+            position: absolute;
+            margin-top: 11px;
+            right: 72px;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        #login-btn {
+            padding: 10px 30px;
+            border-radius: 10px;
+            color: white;
+            background-color: #046c81;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        #login-btn:hover {
+            transform: scale(1.05);
+            transition: transform 0s;
+        }
+
+        a {
+            font-size: 15px;
+            color: #012930;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="bg">
+        <div class="circle large" style="bottom: -7%; left: -2%;"></div>
+        <div class="circle medium" style="top: 40%; left: 30%;"></div>
+        <div class="circle large" style="top: 60%; left: 60%;"></div>
+        <div class="circle medium" style="top: 20%; left: 10%;"></div>
+        <div class="circle small" style="top: 13%; left: 57%;"></div>
+        <div class="circle medium" style="top: 20%; left: 80%;"></div>
+        <div class="circle small" style="top: 70%; right: -4%;"></div>
+    </div>
+    <div id="login-container">
+        <img src="../static/icons8-user-30.png" alt="login-img" height="30px" width="30px">
+        <div id="login-form">
+            <div id="labels">
+                <label for="user-mobile">Enter Mobile No</label>
+                <label for="user-pwd">Enter Password</label>
+            </div>
+            <div id="inputs">
+                <input name="user-mobile" id="user-mobile" type="tel" pattern="[0-9]{3}-[0-9]{2}-[0-9]{3}">
+                <div>
+                    <input name="user-pwd" id="user-pwd" type="password">
+                    <img src="../static/icons8-invisible-15.png" id="toggle-icon" alt="show/hidepassword" height="15px"
+                        width="15px">
+                </div>
+            </div>
+        </div>
+        <button id="login-btn">Login</button>
+        <a href="/register">New user ? Register Now</a>
+        <a href="">Forgot Password</a>
+    </div>
+    <script>
+        const pass = document.getElementById("user-pwd");
+        const toggle = document.getElementById("toggle-icon");
+        toggle.addEventListener("click", () => {
+            const isPassword = pass.getAttribute("type") === "password";
+            pass.setAttribute("type", isPassword ? "text" : "password");
+            toggle.src = isPassword ? "../static/icons8-eye-15.png" : "../static/icons8-invisible-15.png";
+        });
+        document.getElementById("user-mobile").addEventListener("keyup",(e)=>{
+            if(e.target.value.length >= 1){
+                document.getElementById("user-mobile").style.borderColor = "#00804d"
+            }
+            else{
+                document.getElementById("user-mobile").style.borderColor = "#d33b3b"
+            }
+        })
+    </script>
+</body>
+
+</html>

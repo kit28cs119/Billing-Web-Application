@@ -1,0 +1,548 @@
+<html>
+
+<head>
+    <title>Purchase List</title>
+    <style>
+        body {
+            font-family: verdana;
+        }
+
+        #navbar {
+            padding-left: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100vw;
+            height: 8vh;
+            background-color: #005266;
+            position: fixed;
+            top: 0px;
+            left: 0;
+        }
+
+        #links {
+            display: flex;
+            gap: 20px;
+        }
+
+        #info {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            padding-right: 20px;
+        }
+
+        a {
+            color: white;
+            text-decoration: none;
+        }
+
+        #content {
+            margin-top: 9vh;
+            display: flex;
+            flex-direction: column;
+            padding: 1vh;
+            background: white;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 1rem 0 rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        #tool-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-radius: 10px;
+            background-color: #b0c9d3;
+        }
+
+        .box {
+            position: relative;
+        }
+
+        .box img {
+            position: absolute;
+            left: 10px;
+            top: 7px;
+        }
+
+        input {
+            width: 200px;
+            height: 35px;
+            padding: 0px 10px;
+            padding-left: 35px;
+            padding-right: 5px;
+            border-radius: 10px;
+            border: 1px solid gray;
+        }
+
+        #list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px;
+            overflow-y: auto;
+            height: 72vh;
+        }
+
+        #list-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .card-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            background-color: #f2f8fa;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #005266;
+        }
+
+        .card {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .inner-card {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+            justify-content: center;
+            width: 115px;
+        }
+
+
+        p {
+            margin: 0;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        #name {
+            color: white;
+        }
+
+        .edit,
+        .delete,
+        .more {
+            width: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #card-head {
+            background-color: #ccdae0;
+            position: sticky;
+            z-index: 2;
+            top: 0;
+        }
+
+        h2,h3 {
+            margin: 0;
+            padding: 0;
+            padding-left: 20px;
+        }
+
+        .products {
+            display: flex;
+            gap: 5px;
+        }
+
+
+        .more-details {
+            display: none;
+            position: relative;
+        }
+
+        #table-container {
+            height: 30vh;
+            overflow-y: auto;
+            border-radius: 10px;
+        }
+
+
+        #table-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        #item-table {
+            padding-right: 5px;
+            table-layout: fixed;
+        }
+
+        #item-table th {
+            position: sticky;
+            top: 0px;
+            height: 25px;
+            z-index: 1;
+            background-color: #005266;
+            color: white;
+        }
+
+        .table-body,
+        tfoot {
+            background-color: white;
+        }
+
+        td {
+            text-align: center;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        #alert-container {
+            position: absolute;
+            top: 0;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            height: 95vh;
+            width: 98vw;
+            backdrop-filter: blur(2px);
+            z-index: 100;
+        }
+
+        #alert {
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            background-color: #f2f8fa;
+            padding: 20px 30px;
+            border-radius: 10px;
+            border: 1px solid #005266;
+            z-index: 100;
+            display: flex;
+        }
+
+        label {
+            background-color: white;
+            padding: 0px 5px;
+            font-size: 12px;
+            position: absolute;
+            top: -8px;
+            left: 20px;
+            display: none;
+        }
+
+        button {
+            border: 2px solid;
+            padding: 10px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            background-color: white;
+            color: black;
+        }
+
+        .cancel {
+            border-color: #d33b3b;
+        }
+
+        .confirm {
+            background-color: #00804d;
+            color: white;
+        }
+
+        .grp-alert {
+            display: flex;
+            width: 100%;
+            gap: 20px;
+            justify-content: space-between;
+        }
+
+        #toast {
+            position: absolute;
+            top: 75vh;
+            left: 45vw;
+            padding: 0px 20px;
+            border-radius: 10px;
+            border-width: 2px;
+            border-style: solid;
+            font-size: 14px;
+            background-color: white;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            opacity: 0;
+            z-index: 101;
+        }
+
+        #toast p {
+            margin: 0;
+            padding: 7px;
+        }
+
+        #check{
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="navbar">
+        <div id="links">
+            <a href="/dashboard">Home</a>
+            <a href="/billing">Billing</a>
+            <a href="/purchase">Purchase</a>
+            <a href="/product_list">Products</a>
+            <a href="/customer_list">Customers</a>
+            <a href="/party_list">Party</a>
+            <a href="/invoice_list">Invoices</a>
+            <a href="/purchase_list">Purchase List</a>
+            <a href="/expenses">Expenses</a>
+        </div>
+        <div id="info">
+            <span id="name">Cashier Name</span>
+            <img src="../static/icons8-user-25.png" height="25px" width="25px" alt="person">
+        </div>
+    </div>
+    <div id="content">
+        <div id="tool-bar">
+            
+            <div class="box">
+                <img src="../static/icons8-search-20.png" height="17px" width="17px" alt="product">
+                <input id="search-bar" name="search-bar" placeholder="Search..." style="width: 60vw;">
+            </div>
+           
+
+        </div>
+        <div id="list-container">
+            <div class="card-container" id="card-head">
+                <div class="card">
+                    <div class="inner-card">
+                        <img src="../static/icons8-card-20.png" alt="person" height="20px" width="20px">
+                        <p>Purchase ID</p>
+                    </div>
+                    <div style="width: 2px; background-color: gray;"></div>
+                    <div class="inner-card">
+                        <img src="../static/icons8-date-20.png" alt="date" height="20px" width="20px">
+                        <p>Date</p>
+                    </div>
+                    <div style="width: 2px; background-color: gray;"></div>
+                    <div class="inner-card">
+                        <img src="../static/icons8-user-30.png" alt="person" height="20px" width="20px">
+                        <p>Party</p>
+                    </div>
+                    <div style="width: 2px; background-color: gray;"></div>
+                    <div class="inner-card">
+                        <img src="../static/icons8-wallet-20.png" alt="mobile" height="19px" width="19px">
+                        <p>Status</p>
+                    </div>
+                    <div style="width: 2px; background-color: gray;"></div>
+                    <div class="inner-card">
+                        <img src="../static/icons8-card-20.png" alt="shopping" height="20px" width="20px">
+                        <p>Mode</p>
+                    </div>
+                    <div style="width: 2px; background-color: gray;"></div>
+                    <div class="inner-card">
+                        <img src="../static/icons8-exchange-rupee-20.png" alt="paid" height="20px" width="20px">
+                        <p>Total</p>
+                    </div>
+                    <div style="width: 2px; background-color: gray;"></div>
+                    <div class="inner-card">
+                        <img src="../static/icons8-checkmark-20.png" alt="paid" height="20px" width="20px">
+                        <p>Paid</p>
+                    </div>
+                    <div style="width: 2px; background-color: gray;"> </div>
+                    <div class="inner-card">
+                        <img src="../static/icons8-alert-20.png" alt="balance" height="17px" width="17px">
+                        <p>Balance</p>
+                    </div>
+                    <div style="width: 2px; background-color: gray;"> </div>
+                <div style="width: 50px; display: flex; justify-content: center;">
+                    Edit
+                </div>
+                <div style="width: 2px; background-color: gray;"> </div>
+                <div style="width: 50px; display: flex; justify-content: center;">
+                    Del
+                </div>
+                    <div style="width: 2px; background-color: gray;"> </div>
+                    <p class="more">More</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast">
+        <p>Hello</p>
+    </div>
+    <div id="alert-container">
+        <div id="alert">
+
+        </div>
+    <script>
+
+        fetch("http://localhost:5000/purchases")
+            .then(res => res.json())
+            .then(data => {
+                data.map(d => {
+                    var card = document.createElement("div");
+                    card.classList.add("card-container");
+                    card.innerHTML = `
+                <div class="card">
+                    <div class="inner-card">
+                        <p class = "pur_id">${d.id}</p>
+                    </div>
+                    <div style="width: 2px; background-color: gray;"></div>
+                    <div class="inner-card">
+                        <p>${d.date}</p>
+                    </div>
+                    <div style="width: 2px; background-color: gray;"></div>
+                    <div class="inner-card">
+                        <p>${d.party_name}</p>
+                    </div>
+                    <div style="width: 2px; background-color: gray;"></div>
+                    <div class="inner-card">
+                        <p>${d.status}</p>
+                    </div>
+                    <div style="width: 2px; background-color: gray;"></div>
+                    <div class="inner-card">
+                        <p>${d.mode}</p>
+                    </div>
+                    <div style="width: 2px; background-color: gray;"></div>
+                    <div class="inner-card">
+                        <img src="../static/icons8-rupee-20.png" alt="rupees" height="17px" width="17px">
+                        <p>${d.total}</p>
+                    </div>
+                    <div style="width: 2px; background-color: gray;"></div>
+                    <div class="inner-card">
+                        <img src="../static/icons8-rupee-20.png" alt="rupees" height="17px" width="17px">
+                        <p>${d.paid}</p>
+                    </div>
+                    <div style="width: 2px; background-color: gray;"> </div>
+                    <div class="inner-card"><img src="../static/icons8-rupee-20.png" alt="rupees" height="17px"
+                            width="17px">
+                        <p>${d.balance}</p>
+                    </div>
+                    <div style="width: 2px; background-color: gray;"> </div>
+                    <div class="edit">
+                        <img src="../static/icons8-draw-20.png" alt="paid" height="20px" width="20px">
+                    </div>  
+                    <div style="width: 2px; background-color: gray;"> </div>
+                    <div class="delete">
+                        <img src="../static/icons8-trash-20.png" alt="paid" height="20px" width="20px">
+                    </div>
+                    <div style="width: 2px; background-color: gray;"> </div>
+                    <div class="more">
+                        <img src="../static/icons8-plus-30.png" height="20px" width="20px" alt="more">
+                    </div>
+                </div>
+                <div class="more-details">
+
+                    <div id="table-container">
+                        <table id="item-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 10vw;">ID</th>
+                                    <th style="width: 30vw;">Product Name</th>
+                                    <th style="width: 10vw;">Qty</th>
+                                    <th style="width: 10vw;">Unit</th>
+                                    <th style="width: 10vw;">B. Price</th>
+                                    <th style="width: 10vw;">S. Price</th>
+                                    <th style="width: 10vw;">Profit</th>
+                                </tr>
+                            </thead>
+
+                            <tbody class="table-body">
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+        `;
+                    let tbody = card.querySelector(".table-body")
+                    d.products.forEach((item,) => {
+                        row = document.createElement("tr");
+                        row.innerHTML = `
+                            <td>${item.product_id}</td>
+                            <td>${item.name}</td>
+                            <td>${item.qty}</td>
+                            <td>${item.unit}</td>
+                            <td>${item.buy}</td>
+                            <td>${item.sell}</td>
+                            <td>${(item.sell - item.buy)}</td>
+                        `;
+                        tbody.appendChild(row);
+                    });
+                    document.getElementById("list-container").appendChild(card);
+                })
+            })
+        document.addEventListener("click", function (e) {
+            if (e.target.closest(".more")) {
+                let card = e.target.closest(".card-container");
+                let details = card.querySelector(".more-details");
+                if (details.style.display === "block") {
+                    details.style.display = "none";
+                    card.querySelector(".more").innerHTML = ` <img src="../static/icons8-plus-30.png" height="20px"width="20px" alt="less">`;
+                }
+                else {
+                    details.style.display = "block";
+                    card.querySelector(".more").innerHTML = ` <img src="../static/icons8-minus-20.png" height="20px"width="20px" alt="less">`;
+                }
+            }
+            else if (e.target.closest(".delete")) {
+                card = e.target.closest(".card-container")
+                document.getElementById("alert").innerHTML = ` <div class="grp-alert" style="justify-content: center;align-items: center; gap: 10px;">
+                <h2>Warning</h2>
+                <img src="/static/icons8-alert-30.png" height="30px" width="30px" alt="alert">
+            </div>
+            <h3>Are you sure deleting purchase "${card.querySelector(".pur_id").innerText}" ?</h3>
+            <p>NOTE : This action cannot be undone.</p>
+            <div class = "grp-alert"style="justify-content:center; align-items:center gap:5px;">
+            <input type = "checkbox" id="check"/> 
+            <p>Also delete in products.</p>
+            </div>
+            <div class="grp-alert" style="justify-content: space-around;">
+                <button type="button" class="cancel" style="border-color: #005266;">Cancel</button>
+                <button type="button" class="del"
+                    style="border-color: #d33b3b; color: white; background-color: #d33b3b;">Delete</button>
+            </div>`
+                document.getElementById("alert-container").style.display = "flex"
+            }
+            else if (e.target.closest(".del")) {
+                fetch(`http://localhost:5000/purchase/${parseInt(card.querySelector(".pur_id").innerText)}`, {
+                    method: "DELETE",
+                    headers : {"content-type": "application/json"},
+                    body :JSON.stringify({
+                        "delProducts" : document.getElementById("check").checked
+                    })
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.message === "deleted") {
+                            card.remove()
+                            document.getElementById("toast").style.borderColor = "#d33b3b"
+                            document.getElementById("toast").innerHTML = "<p>Purchase Deleted !</p>"
+                            if(data.c > 0){
+                                document.getElementById("toast").innerHTML= `Purchase deleted and also ${data.c} products deleted !`
+                            }
+                            document.getElementById("toast").style.opacity = 1
+                            setTimeout(() => document.getElementById("toast").style.opacity = 0, 1700);
+                            document.getElementById('alert').innerHTML = ""
+                            document.getElementById("alert-container").style.display = "none"
+                        }
+                    })
+            }
+            else if (e.target.classList.contains("cancel")) {
+                document.getElementById("alert").innerHTML = ""
+                document.getElementById("alert-container").style.display = "none"
+            }
+        });
+    </script>
+</body>
+
+
+</html>

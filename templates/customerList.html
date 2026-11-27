@@ -1,0 +1,533 @@
+<html>
+
+<head>
+    <title>Customer List</title>
+    <style>
+        body {
+            font-family: verdana;
+        }
+
+
+        #navbar {
+            padding-left: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100vw;
+            height: 8vh;
+            background-color: #005266;
+            position: fixed;
+            top: 0px;
+            left: 0;
+        }
+
+        #links {
+            display: flex;
+            gap: 20px;
+        }
+
+        #info {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            padding-right: 20px;
+        }
+
+        a {
+            color: white;
+            text-decoration: none;
+        }
+
+        #name {
+            color: white;
+        }
+
+        #content {
+            margin-top: 9vh;
+            display: flex;
+            flex-direction: column;
+            padding: 1vh;
+            background: white;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 1rem 0 rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        #tool-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-radius: 10px;
+            background-color: #b0c9d3;
+        }
+
+        .box {
+            position: relative;
+        }
+
+        .box img {
+            position: absolute;
+            left: 10px;
+            top: 7px;
+        }
+
+        input {
+            width: 200px;
+            height: 35px;
+            padding: 0px 10px;
+            padding-left: 35px;
+            padding-right: 5px;
+            border-radius: 10px;
+            border: 1px solid gray;
+        }
+
+        #menu-btn {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            background-color: transparent;
+            border: none;
+        }
+
+        #list-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px;
+            overflow-y: auto;
+            height: 72vh;
+        }
+
+        #list-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .card {
+            display: flex;
+            justify-content: space-around;
+            background-color: #f2f8fa;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #005266;
+        }
+
+        .inner-card {
+            width: 150px;
+            display: flex;
+            gap: 7px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .amt {
+            display: flex;
+            gap: 5px;
+        }
+
+        p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        #card-head {
+            background-color: #ccdae0;
+            position: sticky;
+            top: 0;
+        }
+
+        h3,
+        h2 {
+            margin: 0;
+            padding: 0;
+            padding-left: 20px;
+        }
+
+        .edit,
+        .delete {
+            width: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+
+        #alert-container {
+            position: absolute;
+            top: 0;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            height: 95vh;
+            width: 98vw;
+            backdrop-filter: blur(2px);
+        }
+
+        #alert {
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            background-color: #f2f8fa;
+            padding: 20px 30px;
+            border-radius: 10px;
+            border: 1px solid #005266;
+            z-index: 100;
+            display: flex;
+        }
+
+        label {
+            background-color: white;
+            padding: 0px 5px;
+            font-size: 12px;
+            position: absolute;
+            top: -8px;
+            left: 20px;
+            display: none;
+        }
+
+        button {
+            border: 2px solid;
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 16px;
+            background-color: white;
+            color: black;
+        }
+
+        .cancel {
+            border-color: #d33b3b;
+        }
+
+        .confirm {
+            background-color: #00804d;
+            border-color: #00804d;
+            color: white;
+        }
+
+        .grp {
+            display: flex;
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        #toast {
+            position: absolute;
+            top: 75vh;
+            left: 45vw;
+            padding: 0px 20px;
+            border-radius: 10px;
+            border-width: 2px;
+            border-style: solid;
+            font-size: 14px;
+            background-color: white;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            opacity: 0;
+            z-index: 101;
+        }
+
+        #toast p {
+            margin: 0;
+            padding: 7px;
+        }
+
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="navbar">
+        <div id="links">
+            <a href="/dashboard">Home</a>
+            <a href="/billing">Billing</a>
+            <a href="/purchase">Purchase</a>
+            <a href="/product_list">Products</a>
+            <a href="/customer_list">Customers</a>
+            <a href="/party_list">Party</a>
+            <a href="/invoice_list">Invoices</a>
+            <a href="/purchase_list">Purchase List</a>
+            <a href="/expenses">Expenses</a>
+        </div>
+        <div id="info">
+            <span id="name">Cashier Name</span>
+            <img src="../static/icons8-user-25.png" height="25px" width="25px" alt="person">
+        </div>
+    </div>
+    <div id="content">
+        <div id="tool-bar">
+            <h3>Customer List</h3>
+            <div class="box">
+                <img src="../static/icons8-search-20.png" height="17px" width="17px" alt="product">
+                <input id="search-bar" name="search-bar" placeholder="Search..." style="width: 60vw;">
+            </div>
+            <div id="menu-btn">
+                <button class="btn"><img src="../static/icons8-filter-29.png" alt="filter" height="25px"
+                        width="25px"></button>
+                <button class="btn"><img src="../static/icons8-sort-30.png" alt="sort" height="25px"
+                        width="25px"></button>
+            </div>
+
+        </div>
+        <div id="list-container">
+            <div class="card" id="card-head">
+                <div class="inner-card">
+                    <img src="../static/icons8-card-20.png" alt="person" height="20px" width="20px">
+                    <p>Customer ID</p>
+                </div>
+                <div style="width: 2px; background-color: gray;"></div>
+                <div class="inner-card">
+                    <img src="../static/icons8-user-30.png" alt="person" height="20px" width="20px">
+                    <p> Name</p>
+                </div>
+                <div style="width: 2px; background-color: gray;"></div>
+                <div class="inner-card">
+                    <img src="../static/icons8-call-30.png" alt="mobile" height="19px" width="19px">
+                    <p> Mobile</p>
+                </div>
+                <div style="width: 2px; background-color: gray;"></div>
+                <div class="inner-card">
+                    <img src="../static/icons8-shopping-cart-20.png" alt="shopping" height="20px" width="20px">
+                    <p>No.of Visits</p>
+                </div>
+                <div style="width: 2px; background-color: gray;"></div>
+                <div class="inner-card">
+                    <img src="../static/icons8-exchange-rupee-20.png" alt="paid" height="20px" width="20px">
+                    <p>Total</p>
+                </div>
+
+                <div style="width: 2px; background-color: gray;"></div>
+                <div class="inner-card">
+                    <img src="../static/icons8-checkmark-20.png" alt="paid" height="20px" width="20px">
+                    <p>Paid</p>
+                </div>
+                <div style="width: 2px; background-color: gray;"> </div>
+                <div class="inner-card">
+                    <img src="../static/icons8-alert-20.png" alt="balance" height="20px" width="20px">
+                    <p>Pending</p>
+                </div>
+                <div style="width: 2px; background-color: gray;"> </div>
+                <div style="width: 50px; display: flex; justify-content: center;">
+                    Edit
+                </div>
+                <div style="width: 2px; background-color: gray;"> </div>
+                <div style="width: 50px; display: flex; justify-content: center;">
+                    Del
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast">
+        <p>Hello</p>
+    </div>
+    <div id="alert-container">
+        <div id="alert">
+        </div>
+    </div>
+    <script>
+        fetch("http://localhost:5000/customers")
+            .then(res => res.json())
+            .then(data => {
+                data.map(d => {
+                    var card = document.createElement("div");
+                    card.classList.add("card");
+                    card.innerHTML = `
+                <div class="inner-card">
+                        <p class = "cus-id">${d.id}</p>
+                </div>
+                <div style="width: 2px; background-color: gray;"></div>
+                  <div class="inner-card">
+                        <p class = "name">${d.name}</p>
+                </div>
+                <div style="width: 2px; background-color: gray;"></div>
+                <div class="inner-card">
+                        <p class = "mobile">${d.mobile}</p>
+                </div>
+                <div style="width: 2px; background-color: gray;"></div>
+                <div class="inner-card">
+                        <p>${d.visit}</p>
+                </div>
+                <div style="width: 2px; background-color: gray;"> </div>
+                <div class="inner-card">
+                    <div class="amt"><img src="../static/icons8-rupee-20.png" alt="rupees" height="17px"
+                            width="17px">
+                        <p>${(d.total == null)? "0.00" : d.total}</p>
+                    </div>
+                </div>
+                <div style="width: 2px; background-color: gray;"></div>
+                <div class="inner-card">
+                    <div class="amt">
+                        <img src="../static/icons8-rupee-20.png" alt="rupees" height="17px" width="17px">
+                        <p>${(d.paid == null)? "0.00" : d.paid}</p>
+                    </div>
+                </div>
+                <div style="width: 2px; background-color: gray;"> </div>
+                <div class="inner-card">
+                    <div class="amt"><img src="../static/icons8-rupee-20.png" alt="rupees" height="17px"
+                            width="17px">
+                        <p>${(d.balance == null)? "0.00" : d.balance}</p>
+                    </div>
+                 
+                
+            </div>
+            <div style="width: 2px; background-color: gray;"> </div>
+                    <div class="edit">
+                        <img src="../static/icons8-draw-20.png" alt="paid" height="20px" width="20px">
+                    </div>
+                    <div style="width: 2px; background-color: gray;"> </div>
+                    <div class="delete">
+                        <img src="../static/icons8-trash-20.png" alt="paid" height="20px" width="20px">
+                    </div>  
+        `;
+                    document.getElementById("list-container").appendChild(card);
+                })
+            })
+
+        document.addEventListener("click", (e) => {
+            if (e.target.classList.contains("cancel")) {
+                document.getElementById("alert").innerHTML = ""
+                document.getElementById("alert-container").style.display = "none"
+            }
+            else if (e.target.classList.contains("confirm")) {
+                if (document.getElementById("cus-name").value === "") {
+                    document.getElementById("toast").style.borderColor = "#d33b3b"
+                    document.getElementById("toast").innerHTML = "<p>Customer name required !</p>"
+                    document.getElementById("toast").style.opacity = 1
+                    setTimeout(() => document.getElementById("toast").style.opacity = 0, 1700);
+                    return
+                }
+                if (document.getElementById("cus-mobile").value === "") {
+                    document.getElementById("toast").style.borderColor = "#d33b3b"
+                    document.getElementById("toast").innerHTML = "<p>Customer mobile required !</p>"
+                    document.getElementById("toast").style.opacity = 1
+                    setTimeout(() => document.getElementById("toast").style.opacity = 0, 1700);
+                    return
+                }
+                fetch("http://localhost:5000/updatecustomer", {
+                    method: 'PUT',
+                    headers: { "content-type": "application/json" },
+                    body: JSON.stringify({
+                        "cus_id": parseInt(document.getElementById("cus-id").innerText),
+                        "name": document.getElementById("cus-name").value,
+                        "mobile": document.getElementById("cus-mobile").value,
+                    })
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        console.log(data)
+                        if (data.message === "updated") {
+                            card.querySelector(".name").innerText = data.name
+                            card.querySelector(".mobile").innerText = data.mobile
+                            document.getElementById("toast").style.borderColor = "#00804d"
+                            document.getElementById("toast").innerHTML = "<p>Customer details Updated !</p>"
+                            document.getElementById("toast").style.opacity = 1
+                            setTimeout(() => document.getElementById("toast").style.opacity = 0, 1700);
+                            document.getElementById('alert').innerHTML = ""
+                            document.getElementById("alert-container").style.display = "none"
+                        }
+                    })
+            }
+            else if (e.target.closest(".del")) {
+                fetch(`http://localhost:5000/customer/${parseInt(card.querySelector(".cus-id").innerText)}`, {
+                    method: "DELETE"
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.message === "deleted") {
+                            card.remove()
+                            document.getElementById("toast").style.borderColor = "#d33b3b"
+                            document.getElementById("toast").innerHTML = "<p>Customer Deleted !</p>"
+                            document.getElementById("toast").style.opacity = 1
+                            setTimeout(() => document.getElementById("toast").style.opacity = 0, 1700);
+                            document.getElementById('alert').innerHTML = ""
+                            document.getElementById("alert-container").style.display = "none"
+                        }
+                    })
+            }
+            else if (e.target.closest(".edit")) {
+                card = e.target.closest(".card")
+                document.getElementById("alert").innerHTML = `
+                     
+                 <div class="grp" style="justify-content:space-around">
+                <h3>Update Customer</h3>
+                <h3 id="cus-id">${card.querySelector(".cus-id").innerText}</h3>
+            </div>
+
+            <div class="box">
+                <label for="cus-name" id="cus-name-label">Enter Customer Name</label>
+                <img src="../static/icons8-user-30.png" height="20px" width="20px" alt="person">
+                <input id="cus-name" type="text" name="cus-name" required placeholder="Enter Customer Name" value = "${card.querySelector(".name").innerText}"
+                    width="200px">
+            </div>
+            <div class="box">
+                <label for="cus-mobile" id="cus-mobile-label">Enter Customer Mobile</label>
+                <img src="../static/icons8-call-30.png" height="20px" width="20px" alt="person">
+                <input id="cus-mobile" type="phone" name="cus-mobile" required width="200px" value = "${card.querySelector(".mobile").innerText}"
+                    placeholder="Enter Customer Mobile">
+            </div>
+            <div class="grp" style="justify-content: space-around;">
+                <button type="button" class="cancel">Cancel</button>
+                <button type="button" class="confirm">Confirm</button>
+            </div>
+                    `;
+
+                document.getElementById("alert-container").style.display = "flex"
+                document.getElementById("cus-name-label").style.display = "inline";
+                document.getElementById("cus-mobile-label").style.display = "inline";
+                document.getElementById("cus-name").addEventListener("keyup", (e) => {
+                    if (e.target.key === "Enter") {
+                        e.preventDefault()
+                        document.getElementById("cus-mobile").focus()
+                    }
+                    if (e.target.value.length >= 1) {
+                        document.getElementById("cus-name-label").style.display = "inline";
+                        document.getElementById("cus-name-label").style.borderColor = "#00804d"
+                    }
+                    else {
+                        document.getElementById("cus-name-label").style.display = "none";
+                        document.getElementById("cus-name-label").style.borderColor = "#d33b3b"
+                    }
+                })
+                document.getElementById("cus-mobile").addEventListener("keyup", (e) => {
+                    if (e.target.value.length >= 1) {
+                        document.getElementById("cus-mobile-label").style.display = "inline";
+                        document.getElementById("cus-mobile-label").style.borderColor = "#00804d"
+                    }
+                    else {
+                        document.getElementById("cus-mobile-label").style.display = "none";
+                        document.getElementById("cus-mobile-label").style.borderColor = "#d33b3b"
+                    }
+                })
+            }
+            else if (e.target.closest(".delete")) {
+                card = e.target.closest(".card")
+                document.getElementById("alert").innerHTML = ` <div class="grp" style="justify-content: center;align-items: center; gap: 10px;">
+                <h2>Warning</h2>
+                <img src="/static/icons8-alert-30.png" height="30px" width="30px" alt="alert">
+            </div>
+            <h3>Are you sure deleting customer "${card.querySelector(".name").innerText}" ?</h3>
+            <p>NOTE : This action cannot be undone.</p>
+            <div class="grp" style="justify-content: space-around;">
+                <button type="button" class="cancel" style="border-color: #005266;">Cancel</button>
+                <button type="button" class="del"
+                    style="border-color: #d33b3b; color: white; background-color: #d33b3b;">Delete</button>
+            </div>`
+                document.getElementById("alert-container").style.display = "flex"
+            }
+        })
+
+    </script>
+</body>
+
+
+</html>

@@ -1,0 +1,402 @@
+<html>
+
+<head>
+    <title>Expenses</title>
+    <style>
+        #bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            height: 100vh;
+            width: 100vw;
+            pointer-events: none;
+            filter: blur(4px);
+        }
+
+        .circle {
+            position: absolute;
+            clip-path: circle();
+            background: radial-gradient(#025a7c, #44abc0, #dbf2fc);
+            opacity: 0.3;
+        }
+
+        .small {
+            height: 100px;
+            width: 100px;
+        }
+
+        .medium {
+            height: 150px;
+            width: 150px;
+        }
+
+        .large {
+            height: 200px;
+            width: 200px;
+        }
+
+        body {
+            background: linear-gradient(to right, #eeeefd, #e9f4f7, #e9f1fc);
+            font-family: verdana;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            overflow-y: hidden;
+        }
+
+        #navbar {
+            padding-left: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100vw;
+            height: 8vh;
+            background-color: #005266;
+            position: fixed;
+            top: 0px;
+            left: 0;
+        }
+
+        #links {
+            display: flex;
+            gap: 20px;
+        }
+
+        #info {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            padding-right: 20px;
+        }
+
+        a {
+            color: white;
+            text-decoration: none;
+        }
+
+        #name {
+            color: white;
+        }
+
+        #container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px;
+            border-radius: 20px;
+            background: rgba(221, 250, 252, 0.089);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 1rem 0 rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(1px);
+            align-items: center;
+        }
+
+        #content {
+            display: flex;
+            gap: 20px;
+        }
+
+        #labels,
+        #inputs {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #labels {
+            gap: 30px;
+            justify-content: flex-end;
+        }
+
+        .grp {
+            width: 150px;
+            display: flex;
+            gap: 5px;
+            justify-content: end;
+        }
+
+        #inputs {
+            gap: 15px;
+        }
+
+        input {
+            width: 200px;
+            height: 33px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: 1px solid gray;
+        }
+
+        #submit {
+            padding: 10px 25px;
+            width: 100px;
+            background-color: #005266;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: white;
+            border-radius: 10px;
+        }
+
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        #toast {
+            position: absolute;
+            top: 9vh;
+            left: 43vw;
+            padding: 0px 20px;
+            border-radius: 10px;
+            border-width: 2px;
+            border-style: solid;
+            font-size: 14px;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            opacity: 0;
+            z-index: 100;
+        }
+
+        #toast p {
+            margin: 0;
+            padding: 7px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="bg">
+        <div class="circle large" style="bottom: -7%; left: -2%;"></div>
+        <div class="circle medium" style="top: 40%; left: 30%;"></div>
+        <div class="circle large" style="top: 60%; left: 60%;"></div>
+        <div class="circle medium" style="top: 20%; left: 10%;"></div>
+        <div class="circle small" style="top: 13%; left: 57%;"></div>
+        <div class="circle medium" style="top: 20%; left: 80%;"></div>
+        <div class="circle small" style="top: 70%; right: -4%;"></div>
+    </div>
+    <div id="navbar">
+        <div id="links">
+            <a href="/dashboard">Home</a>
+            <a href="/billing">Billing</a>
+            <a href="/purchase">Purchase</a>
+            <a href="/product_list">Products</a>
+            <a href="/customer_list">Customers</a>
+            <a href="/party_list">Party</a>
+            <a href="/invoice_list">Invoices</a>
+            <a href="/purchase_list">Purchase List</a>
+            <a href="/expenses">Expenses</a>
+        </div>
+        <div id="info">
+            <span id="name">Cashier Name</span>
+            <img src="../static/icons8-user-25.png" height="25px" width="25px" alt="person">
+        </div>
+    </div>
+    <div id="container">
+        <h3>Enter Expense Details</h3>
+        <div id="content">
+            <div id="labels">
+                <div class="grp">
+                    <img src="../static/icons8-rent-20.png" height="20px" width="20px">
+                    <label for="rent">Rent</label>
+                </div>
+                <div class="grp">
+                    <img src="../static/icons8-electricity-20.png" height="20px" width="20px">
+                    <label for="electricity">Electricity</label>
+                </div>
+
+                <div class="grp">
+                    <img src="../static/icons8-salary-20.png" height="20px" width="20px">
+                    <label for="salary">Salary</label>
+                </div>
+                <div class="grp">
+                    <img src="../static/icons8-repair-20.png" height="20px" width="20px">
+                    <label for="repair">Repair</label>
+                </div>
+                <div class="grp">
+                    <img src="../static/icons8-lorry-20.png" height="20px" width="20px">
+                    <label for="transport">Transport</label>
+                </div>
+                <div class="grp">
+                    <img src="../static/icons8-user-30.png" height="20px" width="20px">
+                    <label for="selfuse">Self-Use</label>
+                </div>
+                <label for="others" class="grp">Others</label>
+            </div>
+            <div id="inputs">
+                <input name="rent" id="rent" type="number" min="1">
+                <input name="electricity" id="electricity" type="number" min="1">
+                <input name="salary" id="salary" type="number" min="1">
+                <input name="repair" id="repair" type="number" min="1">
+                <input name="transport" id="transport" type="number" min="1">
+                <input name="selfuse" id="selfuse" type="number" min="1">
+                <input name="others" id="others" type="number" min="1">
+            </div>
+        </div>
+        <button type="submit" id="submit">Submit</button>
+    </div>
+
+    <div id="toast">
+        <p>Hello</p>
+    </div>
+    <script>
+        document.getElementById("rent").addEventListener("keyup", function (e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                document.getElementById("electricity").focus();
+            }
+            if (e.target.value.length >= 1) {
+                document.getElementById("rent").style.borderColor = "#00804d"
+            }
+            else {
+                document.getElementById("rent").style.borderColor = "#d33b3b"
+            }
+        });
+        document.getElementById("electricity").addEventListener("keyup", function (e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                document.getElementById("salary").focus();
+            }
+            if (e.target.value.length >= 1) {
+                document.getElementById("electricity").style.borderColor = "#00804d"
+            }
+            else {
+                document.getElementById("electricity").style.borderColor = "#d33b3b"
+            }
+        });
+        document.getElementById("salary").addEventListener("keyup", function (e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                document.getElementById("repair").focus();
+            }
+            if (e.target.value.length >= 1) {
+                document.getElementById("salary").style.borderColor = "#00804d"
+            }
+            else {
+                document.getElementById("salary").style.borderColor = "#d33b3b"
+            }
+        });
+        document.getElementById("repair").addEventListener("keyup", function (e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                document.getElementById("transport").focus();
+            }
+            if (e.target.value.length >= 1) {
+                document.getElementById("repair").style.borderColor = "#00804d"
+            }
+            else {
+                document.getElementById("repair").style.borderColor = "#d33b3b"
+            }
+        });
+        document.getElementById("transport").addEventListener("keyup", function (e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                document.getElementById("selfuse").focus();
+            }
+            if (e.target.value.length >= 1) {
+                document.getElementById("transport").style.borderColor = "#00804d"
+            }
+            else {
+                document.getElementById("transport").style.borderColor = "#d33b3b"
+            }
+        });
+        document.getElementById("selfuse").addEventListener("keyup", function (e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                document.getElementById("others").focus();
+            }
+            if (e.target.value.length >= 1) {
+                document.getElementById("selfuse").style.borderColor = "#00804d"
+            }
+            else {
+                document.getElementById("selfuse").style.borderColor = "#d33b3b"
+            }
+        });
+        document.getElementById("others").addEventListener("keyup", function (e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                document.getElementById("submit").click();
+            }
+            if (e.target.value.length >= 1) {
+                document.getElementById("others").style.borderColor = "#00804d"
+            }
+            else {
+                document.getElementById("others").style.borderColor = "#d33b3b"
+            }
+        });
+        document.getElementById("submit").addEventListener("click", () => {
+            if (document.getElementById("rent").value === "") {
+                document.getElementById("toast").style.borderColor = "#d33b3b"
+                document.getElementById("toast").innerHTML = "<p>Rent field required !</p>"
+                document.getElementById("toast").style.opacity = 1
+                setTimeout(() => document.getElementById("toast").style.opacity = 0, 2000);
+                return
+            }
+            if (document.getElementById("electricity").value === "") {
+                document.getElementById("toast").style.borderColor = "#d33b3b"
+                document.getElementById("toast").innerHTML = "<p>Electricity field required !</p>"
+                document.getElementById("toast").style.opacity = 1
+                setTimeout(() => document.getElementById("toast").style.opacity = 0, 2000);
+                return
+            }
+            if (document.getElementById("salary").value === "") {
+                document.getElementById("toast").style.borderColor = "#d33b3b"
+                document.getElementById("toast").innerHTML = "<p>Salary field required !</p>"
+                document.getElementById("toast").style.opacity = 1
+                setTimeout(() => document.getElementById("toast").style.opacity = 0, 2000);
+                return
+            }
+            if (document.getElementById("repair").value === "") {
+                document.getElementById("toast").style.borderColor = "#d33b3b"
+                document.getElementById("toast").innerHTML = "<p>Repair field required !</p>"
+                document.getElementById("toast").style.opacity = 1
+                setTimeout(() => document.getElementById("toast").style.opacity = 0, 2000);
+                return
+            }
+            if (document.getElementById("transport").value === "") {
+                document.getElementById("toast").style.borderColor = "#d33b3b"
+                document.getElementById("toast").innerHTML = "<p>Transport field required !</p>"
+                document.getElementById("toast").style.opacity = 1
+                setTimeout(() => document.getElementById("toast").style.opacity = 0, 2000);
+                return
+            }
+            if (document.getElementById("selfuse").value === "") {
+                document.getElementById("toast").style.borderColor = "#d33b3b"
+                document.getElementById("toast").innerHTML = "<p>Selfuse field required !</p>"
+                document.getElementById("toast").style.opacity = 1
+                setTimeout(() => document.getElementById("toast").style.opacity = 0, 2000);
+                return
+            }
+            fetch("http://localhost:5000/expense",{
+                method : "POST",
+                headers : {"content-type" : "application/json"},
+                body : JSON.stringify({
+                    "rent" : parseFloat(document.getElementById("rent").value),
+                    "electricity" : parseFloat(document.getElementById("electricity").value),
+                    "salary" : parseFloat(document.getElementById("salary").value),
+                    "repair" : parseFloat(document.getElementById("repair").value),
+                    "transport" : parseFloat(document.getElementById("transport").value),
+                    "self_use" : parseFloat(document.getElementById("selfuse").value),
+                    "others" : parseFloat(document.getElementById("others").value)
+                })
+            })
+            .then(res => res.json())
+            .then(data =>{
+                if(data.message === "saved"){
+                    document.getElementById("toast").style.borderColor = "#00804d"
+                    document.getElementById("toast").innerHTML = "<p>Expenses saved successfully !</p>"
+                    document.getElementById("toast").style.opacity = 1
+                    setTimeout(() => document.getElementById("toast").style.opacity = 0, 2000);
+                     window.open("/expenses", "_self");
+                }
+            })
+        });
+    </script>
+</body>
+
+</html>

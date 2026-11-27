@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Purchase</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: verdana;
+            background-color: #f2f8fa;
+        }
+
+        #navbar {
+            padding-left: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100vw;
+            height: 8vh;
+            background-color: #005266;
+            position: fixed;
+            top: 0px;
+            left: 0;
+        }
+
+        #links {
+            display: flex;
+            gap: 20px;
+        }
+
+        #info {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            padding-right: 20px;
+        }
+
+        a {
+            color: white;
+            text-decoration: none;
+        }
+
+        #name {
+            color: white;
+        }
+
+        #center {
+            margin-top: 9vh;
+            display: flex;
+        }
+
+        #left {
+            width: 30vw;
+            margin-top: 10vh;
+            height: 87vh;
+            padding: 1vh;
+            margin: 1vh;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            gap: 1vh;
+        }
+
+        h3 {
+            margin-top: 1vh;
+            margin-bottom: 1vh;
+        }
+
+        .box {
+            position: relative;
+        }
+
+        .box img {
+            position: absolute;
+            left: 10px;
+            top: 7px;
+        }
+
+        .box select {
+            width: 190px;
+            height: 35px;
+            padding-left: 30px;
+            padding-right: 5px;
+            border-radius: 10px;
+            border: 1px solid gray;
+        }
+
+        input {
+            width: 150px;
+            height: 35px;
+            padding-left: 35px;
+            padding-right: 5px;
+            border-radius: 10px;
+            border: 1px solid gray;
+        }
+
+        .grp {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        #party-details,
+        #product-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2vh;
+            align-items: center;
+            background-color: #f2f8fa;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        #party-search,
+        #add,
+        #clear,
+        #save,
+        #new {
+            padding: 10px 30px;
+            border-radius: 10px;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            width: 100px;
+        }
+
+        #party-search,
+        #new {
+            background-color: #025a7c;
+        }
+
+        #add,
+        #save {
+            width: 100px;
+            background-color: #00804d;
+        }
+
+        #clear {
+            background-color: #d33b3b;
+        }
+
+        #right {
+            height: 87vh;
+            padding: 1vh;
+            margin: 1vh;
+            width: 70vw;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        #table-container {
+            height: 60vh;
+            width: 66vw;
+            overflow-y: auto;
+            border-radius: 10px;
+        }
+
+        #table-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        #item-table {
+            padding-right: 5px;
+            table-layout: fixed;
+        }
+
+        #item-table th {
+            position: sticky;
+            top: 0px;
+            height: 25px;
+            z-index: 2;
+            background-color: #005266;
+            color: white;
+        }
+
+        #table-body {
+            background-color: #f2f8fa;
+        }
+
+        td {
+            text-align: center;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        .btn {
+            border: none;
+            background-color: transparent;
+        }
+
+        #bottom {
+            width: 65vw;
+            background-color: #f2f8fa;
+            border-radius: 10px;
+            padding: 10px;
+            position: fixed;
+            bottom: 2vh;
+            right: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            z-index: 99;
+        }
+
+        label {
+            background-color: white;
+            padding: 0px 5px;
+            font-size: 12px;
+            position: absolute;
+            top: -8px;
+            left: 20px;
+            display: none;
+        }
+
+        .grand-total {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .autocomplete {
+            height: 300px;
+            width: 29vw;
+            margin: 0;
+            position: absolute;
+            border: 1px solid #ddd;
+            border-top: none;
+            z-index: 1000;
+            overflow-y: auto;
+            background-color: white;
+            display: none;
+        }
+
+        .autocomplete-item {
+            padding: 0px 10px;
+            border-radius: 5px;
+            font-weight: 500;
+            color: #01313d;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #e3e7eb;
+        }
+
+        .autocomplete-item:hover {
+            background-color: #e3e7eb;
+            border-left: 5px solid #056b85;
+        }
+
+        #toast {
+            position: absolute;
+            top: 87vh;
+            left: 45vw;
+            background-color: white;
+            padding: 0px 20px;
+            border-radius: 10px;
+            border-width: 2px;
+            border-style: solid;
+            font-size: 14px;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            z-index: 100;
+            opacity: 0;
+        }
+
+        #toast p {
+            margin: 0;
+            padding: 7px 3px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navbar">
+        <div id="links">
+            <a href="/dashboard">Home</a>
+            <a href="/billing">Billing</a>
+            <a href="/purchase">Purchase</a>
+            <a href="/product_list">Products</a>
+            <a href="/customer_list">Customers</a>
+            <a href="/party_list">Party</a>
+            <a href="/invoice_list">Invoices</a>
+            <a href="/purchase_list">Purchase List</a>
+            <a href="/expenses">Expenses</a>
+        </div>
+        <div id="info">
+            <span id="name">Cashier Name</span>
+            <img src="../static/icons8-user-25.png" height="25px" width="25px" alt="person">
+        </div>
+    </div>
+    <div id="center">
+        <div id="left">
+            <div id="product-details">
+                <h3>Enter Product Details</h3>
+
+                <div class="grp" style="width: 29vw;">
+                    <div class="box">
+                        <label for="product-name" id="product-name-label">Enter Product Name</label>
+                        <img src="../static/icons8-grocery-20.png" height="17px" width="17px" alt="product">
+                        <input id="product-name" name="product-name" placeholder="Enter Product Name">
+                    </div>
+                    <div class="box">
+                        <img src="../static/icons8-category-20.png" height="20px" width="20px" alt="unit">
+                        <select id="gst" name="gst">
+                            <option value="">Select GST</option>
+                            <option value="GST 0%">GST 0%</option>
+                            <option value="GST 5%">GST 5%</option>
+                            <option value="GST 12%">GST 12%</option>
+                            <option value="GST 18%">GST 18%</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="grp" style="width: 29vw;">
+                    <div class="box">
+                        <label for="product-qty" id="product-qty-label">Enter Product Quantity</label>
+                        <img src="../static/icons8-boxes-20.png" height="20px" width="20px" alt="quantity">
+                        <input id="product-qty" name="product-qty" placeholder="Enter Product Quantity" type="number"
+                            min="0">
+                    </div>
+                    <div class="box">
+                        <img src="../static/icons8-scales-20.png" height="20px" width="20px" alt="unit">
+                        <select id="product-unit" name="product-unit">
+                            <option value="">Select unit</option>
+                            <option value="kg">kg</option>
+                            <option value="l">L</option>
+                            <option value="pcs">Pcs</option>
+                            <option value="pkt">Pkt</option>
+                            <option value="box">Box</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grp" style="width: 29vw;">
+                    <div class="box">
+                        <label for="buy" id="buy-label">Enter Buying Price</label>
+                        <img src="../static/icons8-rupee-20.png" height="20px" width="20px" alt="rupees">
+                        <input id="buy" name="buy" placeholder="Enter Buying Price" min="0" type="number">
+                    </div>
+                    <div class="box">
+                        <label for="sell" id="sell-label">Enter Selling Price</label>
+                        <img src="../static/icons8-rupee-20.png" height="20px" width="20px" alt="rupees">
+                        <input id="sell" name="sell" placeholder="Enter Selling Price" min="0" type="number">
+                    </div>
+                </div>
+
+                <button id="add" type="button">Add</button>
+            </div>
+            <div id="party-details">
+                <h3>Enter Party Details</h3>
+                <div class="grp" style="width: 29vw;">
+                    <div class="box">
+                        <label for="party-name" id="party-name-label">Enter Party Name</label>
+                        <img src="../static/icons8-user-30.png" height="20px" width="20px" alt="person">
+                        <input id="party-name" name="party-name" placeholder="Enter Party Name">
+                        <div id="party-autocomplete" class="autocomplete"></div>
+                    </div>
+                    <div class="box">
+                        <label for="party-mobile" id="party-mobile-label">Enter Party Mobile</label>
+                        <img src="../static/icons8-call-30.png" height="20px" width="20px" alt="mobile">
+                        <input id="party-mobile" name="party-mobile" placeholder="Enter Party Mobile">
+                    </div>
+                </div>
+                <div class="box">
+                    <label for="party-address" id="party-address-label">Enter Party Address</label>
+                    <img src="../static/icons8-location-30.png" height="20px" width="20px" alt="location">
+                    <input id="party-address" name="party-address" placeholder="Enter Party Address"
+                        style="width: 26vw;">
+                </div>
+                <button id="party-search" type="button">Search</button>
+
+            </div>
+        </div>
+        <div id="right">
+            <div id="table-container">
+                <table id="item-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 5vw;">Sno</th>
+                            <th style="width: 30vw;">Product Name</th>
+                            <th style="width: 10vw;">Qty</th>
+                            <th style="width: 10vw;">Unit</th>
+                            <th style="width: 10vw;">B. Price</th>
+                            <th style="width: 10vw;">S. Price</th>
+                            <th style="width: 10vw;">Edit</th>
+                            <th style="width: 10vw;">Del</th>
+                            <th style="width: 15vw;">Rate</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="table-body">
+
+                    </tbody>
+                </table>
+                <div id="bottom">
+                    <div class="grp" style="width: 65vw; gap: 20px; justify-content: flex-end;">
+                        <span class="grand-total">Grand Total</span>
+                        <span class="grand-total" id="total-amt">00.00</span>
+                    </div>
+                    <div class="grp" style="justify-content: end; gap: 30px; width: 65vw;">
+                        <div class="box">
+                            <img src="../static/icons8-card-20.png" height="20px" width="20px" alt="payment-mode">
+                            <select id="payment-mode" name="payment-mode">
+                                <option value="">Payment Mode</option>
+                                <option value="cash">Cash</option>
+                                <option value="card">Card</option>
+                                <option value="upi">UPI</option>
+                                <option value="none">None</option>
+                            </select>
+                        </div>
+                        <div class="box">
+                            <label for="paid" id="paid-label">Paid</label>
+                            <img src="../static/icons8-rupee-20.png" height="20px" width="20px" alt="rupees">
+                            <input id="paid" name="paid" placeholder="Paid" type="number">
+                        </div>
+                        <div class="box">
+                            <label for="balance" id="balance-label">Balance</label>
+                            <img src="../static/icons8-rupee-20.png" height="20px" width="20px" alt="rupees">
+                            <input id="balance" name="balance" placeholder="Balance" type="number" readonly>
+                        </div>
+                    </div>
+                    <div class="grp" style="width: 65vw; gap: 50px; justify-content: flex-end;">
+                        <button id="new">New</button>
+                        <button id="clear">clear</button>
+                        <button id="save">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div id="toast">
+        <p>Hello</p>
+    </div>
+    <script>
+
+        let partyId = null, grandTotal = 0, paid = 0;
+        const add = document.getElementById("add");
+        let grandTotalElement = document.getElementById("total-amt"), tbody = document.getElementById("table-body");
+        let editingRow = null;
+
+        //party btn
+        document.getElementById("party-search").addEventListener("click", () => {
+            if (document.getElementById("party-search").textContent === "Edit") {
+                document.getElementById("party-name").readOnly = false
+                document.getElementById("party-mobile").readOnly = false
+                document.getElementById("party-address").readOnly = false
+                document.getElementById("party-search").textContent = "Search"
+            }
+            else {
+                if (document.getElementById("party-name").value === "") {
+                    document.getElementById("toast").style.borderColor = "#d33b3b"
+                    document.getElementById("toast").innerHTML = "<p>Party name required !</p>"
+                    document.getElementById("toast").style.opacity = 1
+                    setTimeout(() => document.getElementById("toast").style.opacity = 0, 2000);
+                    return
+                }
+                if (document.getElementById("party-mobile").value === "") {
+                    document.getElementById("toast").style.borderColor = "#d33b3b"
+                    document.getElementById("toast").innerHTML = "<p>Party Mobile required !</p>"
+                    document.getElementById("toast").style.opacity = 1
+                    setTimeout(() => document.getElementById("toast").style.opacity = 0, 2000);
+                    return
+                }
+                if (document.getElementById("party-address").value === "") {
+                    document.getElementById("toast").style.borderColor = "#d33b3b"
+                    document.getElementById("toast").innerHTML = "<p>Party Address required !</p>"
+                    document.getElementById("toast").style.opacity = 1
+                    setTimeout(() => document.getElementById("toast").style.opacity = 0, 2000);
+                    return
+                }
+                fetch("http://localhost:5000/party", {
+                    method: "POST",
+                    headers: { "content-type": "application/json" },
+                    body: JSON.stringify({
+                        name: document.getElementById("party-name").value,
+                        mobile: document.getElementById("party-mobile").value,
+                        address: document.getElementById("party-address").value,
+                    })
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        partyId = data.party_id
+                        document.getElementById("party-name").value = data.name
+                        document.getElementById("party-mobile").value = data.mobile
+                        document.getElementById("party-address").value = data.address
+                        document.getElementById("party-name").readOnly = true
+                        document.getElementById("party-mobile").readOnly = true
+                        document.getElementById("party-address").readOnly = true
+                        document.getElementById("party-name-label").style.display = "inline"
+                        document.getElementById("party-mobile-label").style.display = "inline"
+                        document.getElementById("party-address-label").style.display = "inline"
+                        document.getElementById("party-search").innerText = "Edit"
+                        document.getElementById("party-autocomplete").style.display = "none"
+                        document.getElementById("toast").style.opacity = 1
+                        setTimeout(() => document.getElementById("toast").style.opacity = 0, 2000);
+                        if (data.message === "created") {
+                            document.getElementById("toast").style.borderColor = "#00804d"
+                            document.getElementById("toast").innerHTML = "<p>New Party Id created !</p>"
+
+                        }
+                        else if (data.message === "updated") {
+                            document.getElementById("toast").style.borderColor = "#025a7c"
+                            document.getElementById("toast").innerHTML = "<p>Existing customer Id updated !</p>"
+                        }
+                    })
+                    .catch(error => console.log(error))
+            }
+        })
+
+
+        //autocomplete for party name
+        document.getElementById("party-name").addEventListener("keyup", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                document.getElementById("party-autocomplete").style.display = "none"
+                document.getElementById("party-mobile").focus();
+            }
+            if (event.target.value.length >= 1) {
+                document.getElementById("party-name-label").style.display = "inline"
+                fetch(`http://localhost:5000/party/autocomplete?q=${event.target.value}`)
+                    .then(res => res.json())
+                    .then(data => {
+                        document.getElementById("party-autocomplete").innerHTML = ""
+                        if (data.length === 0) {
+                            document.getElementById("party-autocomplete").innerHTML = "<p>No matching results found</p>"
+                        }
+                        else {
+                            data.map(d => {
+                                document.getElementById("party-autocomplete").innerHTML = `<div class = "autocomplete-item" id = "${d.id}"><p class="p-name">${d.name}</p><p class="p-mobile">${d.mobile}</p><span class= "p-address" style="display:none">${d.address}</span></div>`
+                            })
+                        }
+                        document.getElementById("party-autocomplete").style.display = "block"
+                    })
+            }
+            else {
+                document.getElementById("party-name").style.borderColor = "#d33b3b"
+                document.getElementById("party-autocomplete").style.display = "none"
+                document.getElementById("party-name-label").style.display = "none"
+            }
+
+        });
+
+
+        //outside click to close autocomplete
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest("#party-autocomplete")) {
+                document.getElementById("party-autocomplete").style.display = "none"
+            }
+        })
+
+        //selecting a party name
+        document.getElementById("party-autocomplete").addEventListener("click", (e) => {
+            if (e.target.closest(".autocomplete-item")) {
+                partyId = e.target.closest(".autocomplete-item").id
+                console.log(partyId)
+                document.getElementById("party-name").value = e.target.closest(".autocomplete-item").querySelector(".p-name").textContent
+                document.getElementById("party-mobile").value = e.target.closest(".autocomplete-item").querySelector(".p-mobile").textContent
+                document.getElementById("party-address").value = e.target.closest(".autocomplete-item").querySelector(".p-address").textContent
+                document.getElementById("party-name").readOnly = true
+                document.getElementById("party-mobile").readOnly = true
+                document.getElementById("party-address").readOnly = true
+                document.getElementById("party-mobile-label").style.display = "inline"
+                document.getElementById("party-address-label").style.display = "inline"
+                document.getElementById("party-search").innerText = "Edit"
+                document.getElementById("party-autocomplete").style.display = "none"
+            }
+        })
+
+        document.getElementById("party-mobile").addEventListener("keyup", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                document.getElementById("party-address").focus();
+            }
+            if (event.target.value.length >= 1) {
+                document.getElementById("party-mobile").style.borderColor = "#00804d"
+                document.getElementById("party-mobile-label").style.display = "inline"
+            }
+            else {
+                document.getElementById("party-mobile").style.borderColor = "#d33b3b"
+                document.getElementById("party-mobile-label").style.display = "none"
+            }
+        });
+        document.getElementById("party-address").addEventListener("keyup", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                document.getElementById("party-search").click();
+            }
+            if (event.target.value.length >= 1) {
+                document.getElementById("party-address").style.borderColor = "#00804d"
+                document.getElementById("party-address-label").style.display = "inline"
+            }
+            else {
+                document.getElementById("party-address").style.borderColor = "#d33b3b"
+                document.getElementById("party-address-label").style.display = "none"
+            }
+        });
+
+        document.getElementById("product-name").addEventListener("keyup", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                document.getElementById("product-qty").focus();
+            }
+            if (event.target.value.length >= 1) {
+                document.getElementById("product-name").style.borderColor = "#00804d"
+                document.getElementById("product-name-label").style.display = "inline"
+            }
+            else {
+                document.getElementById("product-name").style.borderColor = "#d33b3b"
+                document.getElementById("product-name-label").style.display = "none"
+            }
+        });
+        document.getElementById("product-qty").addEventListener("keyup", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                document.getElementById("product-unit").focus();
+            }
+            if (event.target.value.length >= 1) {
+                document.getElementById("product-qty").style.borderColor = "#00804d"
+                document.getElementById("product-qty-label").style.display = "inline"
+            }
+            else {
+                document.getElementById("product-qty").style.borderColor = "#d33b3b"
+                document.getElementById("product-qty-label").style.display = "none"
+            }
+        });
+        document.getElementById("product-unit").addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                document.getElementById("buy").focus();
+            }
+        });
+        document.getElementById("buy").addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                document.getElementById("sell").focus();
+            }
+            if (event.target.value.length >= 1) {
+                document.getElementById("buy").style.borderColor = "#00804d"
+                document.getElementById("buy-label").style.display = "inline"
+            }
+            else {
+                document.getElementById("buy").style.borderColor = "#d33b3b"
+                document.getElementById("buy-label").style.display = "none"
+            }
+        });
+
+        document.getElementById("sell").addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                document.getElementById("add").click();
+            }
+            if (event.target.value.length >= 1) {
+                document.getElementById("sell").style.borderColor = "#00804d"
+                document.getElementById("sell-label").style.display = "inline"
+            }
+            else {
+                document.getElementById("sell").style.borderColor = "#d33b3b"
+                document.getElementById("sell-label").style.display = "none"
+            }
+        });
+        document.getElementById("payment-mode").addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                document.getElementById("paid").focus();
+            }
+        })
+
+        function clearForm() {
+            document.getElementById("product-name").value = "";
+            document.getElementById("product-qty").value = "";
+            document.getElementById("product-unit").value = "";
+            document.getElementById("buy").value = "";
+            document.getElementById("sell").value = "";
+            document.getElementById("product-name-label").style.display = "none"
+            document.getElementById("product-qty-label").style.display = "none"
+            document.getElementById("buy-label").style.display = "none"
+            document.getElementById("sell-label").style.display = "none"
+        }
+
+
+
+        // adding a row to table or updating an existing row
+        add.addEventListener("click", () => {
+            let name = document.getElementById("product-name").value;
+            let qty = document.getElementById("product-qty").value;
+            let unit = document.getElementById("product-unit").value;
+            let bprice = parseFloat(document.getElementById("buy").value);
+            let sprice = parseFloat(document.getElementById("sell").value);
+            let rate = qty * bprice
+            if (!name) {
+                document.getElementById("toast").style.borderColor = "#d33b3b"
+                document.getElementById("toast").innerHTML = "<p>Product name required !</p>"
+                document.getElementById("toast").style.opacity = 1
+                setTimeout(() => document.getElementById("toast").style.opacity = 0, 2000);
+                return;
+            }
+            if (!qty) {
+                document.getElementById("toast").style.borderColor = "#d33b3b"
+                document.getElementById("toast").innerHTML = "<p>Product qty required !</p>"
+                document.getElementById("toast").style.opacity = 1
+                setTimeout(() => document.getElementById("toast").style.opacity = 0, 2000);
+                return;
+            }
+            qty = parseFloat(qty);
+            if (!unit) {
+                document.getElementById("toast").style.borderColor = "#d33b3b"
+                document.getElementById("toast").innerHTML = "<p>Product unit required !</p>"
+                document.getElementById("toast").style.opacity = 1
+                setTimeout(() => document.getElementById("toast").style.opacity = 0, 2000);
+                return;
+            }
+            if (isNaN(bprice)) {
+                document.getElementById("toast").style.borderColor = "#d33b3b"
+                document.getElementById("toast").innerHTML = "<p>Buying Price required !</p>"
+                document.getElementById("toast").style.opacity = 1
+                setTimeout(() => document.getElementById("toast").style.opacity = 0, 2000);
+                return;
+            }
+            if (isNaN(sprice)) {
+                document.getElementById("toast").style.borderColor = "#d33b3b"
+                document.getElementById("toast").innerHTML = "<p>Selling Price required !</p>"
+                document.getElementById("toast").style.opacity = 1
+                setTimeout(() => document.getElementById("toast").style.opacity = 0, 2000);
+                return;
+            }
+            if (editingRow) {
+                editingRow.cells[1].textContent = name;
+                editingRow.cells[2].textContent = qty;
+                editingRow.cells[3].textContent = unit;
+                editingRow.cells[4].textContent = bprice.toFixed(2);
+                editingRow.cells[5].textContent = sprice.toFixed(2);
+                editingRow.cells[8].textContent = rate.toFixed(2);
+                editingRow = null;
+                add.innerText = "Add";
+            } else {
+                let sno = tbody.rows.length + 1;
+                grandTotal += rate;
+                let row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${sno}</td>
+                    <td>${name}</td>
+                    <td>${qty}</td>
+                    <td>${unit}</td>
+                    <td class="right">${bprice.toFixed(2)}</td>
+                    <td>${sprice.toFixed(2)}</td>
+                    <td><button type="button" class="btn edit"> <img src="../static/icons8-draw-20.png" height="20px" width="20px" alt="edit"></button></td>
+                    <td><button type="button" class="btn delete"> <img src="../static/icons8-trash-20.png" height="20px" width="20px" alt="edit"></button></td>
+                    <td class="right">${rate.toFixed(2)}</td>
+                 `;
+                tbody.appendChild(row);
+            }
+            grandTotalElement.innerText = grandTotal.toFixed(2);
+            clearForm();
+        });
+
+        //delete button in the table to remove a row
+        tbody.addEventListener("click", function (event) {
+            const btn = event.target.closest("button");
+            if (!btn) return;
+            let row = btn.closest("tr");
+            if (btn.classList.contains("edit")) {
+                document.getElementById("product-name").value = row.cells[1].textContent;
+                document.getElementById("product-qty").value = row.cells[2].textContent;
+                document.getElementById("product-unit").value = row.cells[3].textContent;
+                document.getElementById("buy").value = row.cells[4].textContent;
+                document.getElementById("sell").value = row.cells[5].textContent;
+                add.innerText = "Update";
+                editingRow = row;
+            }
+            else if (btn.classList.contains("delete")) {
+                row.remove();
+                Array.from(tbody.rows).forEach((row, index) => {
+                    row.cells[0].textContent = index + 1;
+                });
+                let price = parseFloat(row.cells[4].textContent);
+                grandTotal -= price;
+                grandTotalElement.innerText = grandTotal.toFixed(2);
+            }
+        });
+
+        document.getElementById("paid").addEventListener("keyup", function (e) {
+            if (e.target.value.length >= 1) {
+                document.getElementById("paid-label").style.display = "inline"
+                document.getElementById("balance-label").style.display = "inline"
+                paid = parseFloat(document.getElementById("paid").value)
+                document.getElementById("balance").value = Math.round(grandTotal - paid)
+            }
+            else {
+                document.getElementById("paid-label").style.display = "none"
+                document.getElementById("balance-label").style.display = "none"
+                document.getElementById("balance").value = ""
+            }
+        });
+
+        document.getElementById("new").addEventListener("click", () => {
+            window.open("/purchase", "_blank");
+        });
+        document.getElementById("clear").addEventListener("click", () => {
+            window.open("/purchase", "_self");
+        });
+        document.getElementById("save").addEventListener("click", () => {
+            if (partyId === null) {
+                document.getElementById("toast").style.borderColor = "#d33b3b"
+                document.getElementById("toast").innerHTML = "<p>Party Details required !</p>"
+                document.getElementById("toast").style.opacity = 1
+                setTimeout(() => document.getElementById("toast").style.opacity = 0, 2000);
+                return
+            }
+            if (grandTotal === 0) {
+                document.getElementById("toast").style.borderColor = "#d33b3b"
+                document.getElementById("toast").innerHTML = "<p>Atleast 1 product needed !</p>"
+                document.getElementById("toast").style.opacity = 1
+                setTimeout(() => document.getElementById("toast").style.opacity = 0, 2000);
+                return
+            }
+            if (document.getElementById("payment-mode").value === "") {
+                document.getElementById("toast").style.borderColor = "#d33b3b"
+                document.getElementById("toast").innerHTML = "<p>Select Payment Mode !</p>"
+                document.getElementById("toast").style.opacity = 1
+                setTimeout(() => document.getElementById("toast").style.opacity = 0, 2000);
+                return
+            }
+            if (document.getElementById("paid").value === "") {
+                document.getElementById("toast").style.borderColor = "#d33b3b"
+                document.getElementById("toast").innerHTML = "<p>Enter paid Amount !</p>"
+                document.getElementById("toast").style.opacity = 1
+                setTimeout(() => document.getElementById("toast").style.opacity = 0, 2000);
+                return
+            }
+            const items = (() => {
+                const res = [];
+                const rows = document.querySelector("tbody").rows;
+
+                Array.from(rows).forEach(row => {
+                    const p = {
+                        name: row.cells[1].textContent,
+                        qty: parseInt(row.cells[2].textContent),
+                        unit: row.cells[3].textContent,
+                        bprice: parseFloat(row.cells[4].textContent),
+                        sprice: parseFloat(row.cells[5].textContent),
+                    };
+                    res.push(p);
+                });
+
+                return res;
+            })();
+            let status = null;
+            if (paid === 0) {
+                status = "unpaid"
+            }
+            else if (document.getElementById("balance").value === 0) {
+                status = "paid"
+            }
+            else {
+                status = "partially-paid"
+            }
+            const today = new Date();
+
+            // Format as YYYY-MM-DD (ISO format)
+            const isoDate = today.toISOString().split('T')[0];
+            fetch("http://localhost:5000/newpurchase", {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({
+                    "party_id": partyId,
+                    "party_name": document.getElementById("party-name").value,
+                    "party_mobile": document.getElementById("party-mobile").value,
+                    "date": isoDate,
+                    "grand_total": parseFloat(grandTotalElement.innerText),
+                    "payment_status": status,
+                    "payment_mode": document.getElementById("payment-mode").value,
+                    "paid": paid,
+                    "balance": parseFloat(document.getElementById("balance").value),
+                    "items": items
+                })
+            })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.message === "saved") {
+                        document.getElementById("toast").style.borderColor = "#00804d"
+                        document.getElementById("toast").innerHTML = "<p>Purchase bill Saved Successfully !</p>"
+                        document.getElementById("toast").style.opacity = 1
+                        setTimeout(() => {
+                            document.getElementById("toast").style.opacity = 0;
+                            document.getElementById("clear").click()
+                        }, 2000);
+
+                    }
+                })
+                .catch(error => {
+                    document.getElementById("toast").style.borderColor = "#d33b3b"
+                    document.getElementById("toast").innerHTML = "<p>Error ! Try Again !</p>"
+                    document.getElementById("toast").style.opacity = 1
+                    setTimeout(() => document.getElementById("toast").style.opacity = 0, 2000);
+                })
+
+        });
+
+    </script>
+</body>
+
+
+
+</html>
